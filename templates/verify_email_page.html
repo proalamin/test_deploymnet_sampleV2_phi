@@ -1,8 +1,74 @@
-<h2>Hey {{ user.user_name }}, please enter your receive otp</h2>
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Verify OTP</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
 
-<form method="POST" action="{% url 'verify_otp' user.uid %}">
-    {% csrf_token %}
-    <input type="text" name="otp" placeholder="Enter OTP">
-    <button type="submit">Verify</button>
-</form>
+    .form-box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      width: 320px;
+    }
 
+    h2 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #333;
+      font-size: 22px;
+    }
+
+    p {
+      margin: 0 0 20px 0;
+      text-align: center;
+      color: #555;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0 15px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #4338ca;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-box">
+    <h2>Verify OTP</h2>
+    <p>Hey {{ user.user_name }}, please enter the OTP sent to your email.</p>
+
+    <form method="POST" action="{% url 'verify_otp' user.uid %}">
+      {% csrf_token %}
+      <input type="text" name="otp" placeholder="Enter OTP" required>
+      <button type="submit">Verify</button>
+    </form>
+  </div>
+</body>
+</html>

@@ -65,6 +65,13 @@
       margin-top: 15px;
       background: #4f46e5;
     }
+
+    .refresh-btn {
+      display: inline-block;
+      margin-top: 15px;
+      margin-left: 8px;
+      background: #0ea5e9;
+    }
   </style>
 </head>
 <body>
@@ -73,6 +80,7 @@
     <h2>User List</h2>
 
     <a href="/" class="add-btn">+ Add User</a>
+    <a href="{% url 'views' %}" class="refresh-btn">Refresh</a>
 
     <table>
       <tr>
@@ -118,4 +126,3 @@
 
 </body>
 </html>
-

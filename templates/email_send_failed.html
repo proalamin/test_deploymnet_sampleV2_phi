@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Email Send Failed</title>
+  <meta http-equiv="refresh" content="15;url={% url 'home' %}">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      width: 380px;
+      text-align: center;
+    }
+
+    h2 {
+      margin: 0 0 10px 0;
+      color: #b91c1c;
+    }
+
+    p {
+      color: #444;
+      margin: 0 0 10px 0;
+      line-height: 1.5;
+    }
+
+    .timer {
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 10px 16px;
+      background: #4f46e5;
+      color: white;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .btn:hover {
+      background: #4338ca;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Email Could Not Be Sent</h2>
+    <p>We could not send the OTP email right now. <br> Please check your email is it correct or <br> check your Internet Connection</p>
+    <p class="timer">Redirecting to Add User page in <span id="countdown">15</span> seconds...</p>
+    <a href="{% url 'home' %}" class="btn">Go to Add User Now</a>
+  </div>
+
+  <script>
+    let seconds = 15;
+    const countdownEl = document.getElementById("countdown");
+    const timer = setInterval(function () {
+      seconds -= 1;
+      if (seconds >= 0) {
+        countdownEl.textContent = seconds;
+      }
+      if (seconds <= 0) {
+        clearInterval(timer);
+      }
+    }, 1000);
+  </script>
+</body>
+</html>

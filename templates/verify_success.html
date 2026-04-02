@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Verification Successful</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      width: 360px;
+      text-align: center;
+    }
+
+    h2 {
+      margin: 0 0 10px 0;
+      color: #166534;
+    }
+
+    p {
+      margin: 0 0 20px 0;
+      color: #444;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 10px 16px;
+      background: #4f46e5;
+      color: white;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .btn:hover {
+      background: #4338ca;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Verification Successful</h2>
+    <p>{{ user.user_name }}, your email has been verified successfully.</p>
+    <a href="{% url 'views' %}" class="btn">Show All Users</a>
+  </div>
+</body>
+</html>

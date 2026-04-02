@@ -46,7 +46,7 @@ def verify_otp(req, uid):
         if str(user.otp) == str(input_otp):
             user.status = True
             user.save()
-            return HttpResponse("✅ Verification Successful!")
+            return render(req, 'verify_success.html', {"user": user})
         else:
             return HttpResponse("❌ Wrong OTP")
 
@@ -62,6 +62,14 @@ def insert_data(req):
     store_user_data.save()
     id=store_user_data.uid
     # send_email_otp(email, otp, id)
+    
+    
+    try:
+        send_email_otp(email, otp, id)
+    except Exception as e:
+        print("Email sending failed:", e)
+        store_user_data.delete()
+        return render(req, "email_send_failed.html")
 
     
     # return HttpResponse(f"user name -{name} and age is {age}")

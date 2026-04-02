@@ -5,7 +5,7 @@ from . import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.home),
+    path('', views.home, name='home'),
     path('insert_data/', views.insert_data, name='insertData'),
     path('views/', views.views_data, name='views'),
     path('edit_data/<int:id>', views.edit_data, name='edit_data'),
